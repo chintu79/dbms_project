@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus Chat — Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="mesh-bg">
+  <div class="mesh-orb orb-a"></div>
+  <div class="mesh-orb orb-b"></div>
+</div>
+<div id="toasts"></div>
+
+<div class="dash-layout page">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a class="nav-brand" href="dashboard.html">
+      <div class="nav-logo">💬</div>
+      <span class="nav-title">Nexus Chat</span>
+    </a>
+    <div class="nav-right">
+      <div id="nav-user" class="flex gap-3" style="align-items:center"></div>
+      <button id="theme-btn" class="theme-btn">🌙</button>
+    </div>
+  </nav>
+
+  <main class="dash-main">
+    <!-- Header row -->
+    <div class="section-head" style="margin-bottom:28px">
+      <div>
+        <div class="section-title">Groups</div>
+        <div class="txt-sm txt-muted">Discover and join conversations</div>
+      </div>
+      <button class="btn btn-primary btn-md" id="create-btn">
+        <span>＋</span> New Group
+      </button>
+    </div>
+
+    <!-- Tab bar + Search -->
+    <div class="flex between gap-3" style="margin-bottom:22px;flex-wrap:wrap">
+      <div class="flex gap-2">
+        <button class="btn btn-primary btn-sm" id="tab-all">All Groups</button>
+        <button class="btn btn-ghost btn-sm"   id="tab-mine">My Groups</button>
+      </div>
+      <input class="input" id="search-input" type="search"
+        placeholder="🔍  Search groups…" style="width:220px;padding:8px 14px" />
+    </div>
+
+    <!-- Groups grid -->
+    <div class="groups-grid" id="groups-grid"></div>
+  </main>
+</div>
+
+<!-- Create Group Modal -->
+<div class="modal-overlay hidden" id="create-modal">
+  <div class="modal" style="position:relative">
+    <button class="modal-close" onclick="closeCreateModal()">✕</button>
+    <div class="modal-title">Create a new group</div>
+    <form id="create-form">
+      <div class="field">
+        <label class="label">Group name *</label>
+        <input class="input" id="g-name" placeholder="e.g. Study Buddies" maxlength="100" required />
+      </div>
+      <div class="field">
+        <label class="label">Description</label>
+        <textarea class="input" id="g-desc" placeholder="What's this group about?" rows="3"></textarea>
+      </div>
+      <div class="field">
+        <label class="label">Max members (2–500)</label>
+        <input class="input" id="g-max" type="number" value="50" min="2" max="500" />
+        <span class="txt-xs txt-muted" style="margin-top:4px">DB transaction + row-lock enforces this limit strictly</span>
+      </div>
+      <div class="flex gap-3" style="justify-content:flex-end;margin-top:4px">
+        <button type="button" class="btn btn-ghost btn-md" onclick="closeCreateModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary btn-md" id="create-submit">
+          <svg class="spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          <span class="lbl">Create Group</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

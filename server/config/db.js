@@ -1,0 +1,55 @@
+// server/config/db.js
+// ─────────────────────────────────────────────────────────────
+//  MySQL Connection Pool
+//  DBMS concept: Connection pooling reuses persistent connections
+//  instead of opening a new TCP connection per query — essential
+//  for handling concurrent requests efficiently.
+// ─────────────────────────────────────────────────────────────
+
+'use strict';
+
+require('dotenv').config();
+const mysql = require('mysql2/promise');
+
+const pool = mysql.createPool({
+  host             : process.env.DB_HOST     || 'localhost',
+  port             : process.env.DB_PORT     || 3306,
+  user             : process.env.DB_USER     || 'root',
+  password         : process.env.DB_PASSWORD || '0424',
+  database         : process.env.DB_NAME     || 'nexus_chat',
+  waitForConnections: true,
+  connectionLimit  : 10,   // max simultaneous DB connections
+  queueLimit       : 0,    // unlimited request queue
+  charset          : 'utf8mb4',
+  timezone         : 'Z',  // store/read timestamps in UTC
+});
+
+/**
+ * Execute a prepared statement using a pool connection.
+ * Returns the rows array directly.
+ *
+ * @param {string}  sql    - Parameterised SQL
+ * @param {Array}   params - Bound values
+ * @returns {Promise<Array>}
+ */
+async function query(sql, params = []) {
+  const [rows] = await pool.execute(sql, params);
+  return rows;
+}
+
+/**
+ * Acquire a dedicated connection for manual transaction control.
+ * Caller MUST call conn.release() in a finally block.
+ *
+ * @returns {Promise<mysql2.Connection>}
+ */
+async function getConnection() {
+  return pool.getConnection();
+}
+
+// Add this to db.js exports
+async function execute(sql, params = []) {
+  return pool.execute(sql, params); // Returns [rows, fields]
+}
+
+module.exports = { query, execute, getConnection, pool };

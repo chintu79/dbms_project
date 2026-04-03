@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus Chat</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="toasts"></div>
+
+<div class="chat-layout page">
+  <!-- Top Navbar -->
+  <nav class="navbar" style="z-index:300">
+    <a class="nav-brand" href="dashboard.html">
+      <div class="nav-logo">💬</div>
+      <span class="nav-title">Nexus Chat</span>
+    </a>
+    <div class="nav-right">
+      <div id="nav-user" class="flex gap-3" style="align-items:center"></div>
+      <button id="theme-btn" class="theme-btn">🌙</button>
+    </div>
+  </nav>
+
+  <!-- Body: sidebar + chat + members -->
+  <div class="chat-body">
+
+    <!-- Left sidebar: group list -->
+    <aside class="chat-sidebar">
+      <div class="sidebar-head">
+        <div class="sidebar-title">My Groups</div>
+        <a href="dashboard.html" class="btn btn-ghost btn-sm" style="width:100%;justify-content:center">＋ Browse All</a>
+      </div>
+      <div class="sidebar-list" id="sidebar-list">
+        <div class="skel" style="height:46px;margin:6px 8px;border-radius:10px"></div>
+        <div class="skel" style="height:46px;margin:6px 8px;border-radius:10px"></div>
+        <div class="skel" style="height:46px;margin:6px 8px;border-radius:10px"></div>
+      </div>
+    </aside>
+
+    <!-- Main chat area -->
+    <main class="chat-main">
+      <!-- Chat topbar -->
+      <div class="chat-topbar">
+        <div>
+          <div class="chat-group-name" id="chat-group-name">Loading…</div>
+          <div class="chat-group-meta" id="chat-group-meta"></div>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn btn-ghost btn-sm" id="members-toggle">
+            👥 <span id="members-count">Members</span>
+          </button>
+          <a href="dashboard.html" class="btn btn-ghost btn-sm">← Back</a>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div class="messages-area" id="messages-area">
+        <!-- Skeletons while loading -->
+        <div style="padding:20px;display:flex;flex-direction:column;gap:16px">
+          <div class="flex gap-2"><div class="skel av-xs" style="border-radius:50%;flex-shrink:0"></div><div class="skel" style="height:48px;width:220px;border-radius:12px"></div></div>
+          <div class="flex gap-2" style="flex-direction:row-reverse"><div class="skel" style="height:36px;width:160px;border-radius:12px"></div></div>
+          <div class="flex gap-2"><div class="skel av-xs" style="border-radius:50%;flex-shrink:0"></div><div class="skel" style="height:60px;width:260px;border-radius:12px"></div></div>
+        </div>
+      </div>
+
+      <!-- Input bar -->
+      <div class="chat-input-bar">
+        <textarea
+          class="chat-input"
+          id="msg-input"
+          placeholder="Type a message… (Enter to send, Shift+Enter for newline)"
+          rows="1"
+        ></textarea>
+        <button class="send-btn" id="send-btn" title="Send message">➤</button>
+      </div>
+    </main>
+
+    <!-- Right members panel -->
+    <aside class="members-panel" id="members-panel">
+      <div class="members-head">
+        <div class="members-title">Members</div>
+      </div>
+      <div class="members-list" id="members-list"></div>
+    </aside>
+
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/chat.js"></script>
+</body>
+</html>

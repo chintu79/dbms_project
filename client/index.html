@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus Chat — Sign In</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .input-icon-wrap { position: relative; }
+    .input-icon-wrap .input { padding-right: 42px; }
+    .input-icon {
+      position: absolute; right: 13px; top: 50%;
+      transform: translateY(-50%);
+      font-size: .95rem; color: var(--txt-muted);
+      pointer-events: none; user-select: none;
+    }
+    .pw-wrap .pw-toggle-btn { pointer-events: all; }
+  </style>
+</head>
+<body>
+
+<!-- Animated mesh bg -->
+<div class="mesh-bg">
+  <div class="mesh-orb orb-a"></div>
+  <div class="mesh-orb orb-b"></div>
+  <div class="mesh-orb orb-c"></div>
+</div>
+
+<div id="toasts"></div>
+
+<!-- Fixed theme toggle -->
+<button id="theme-btn" class="theme-btn" style="position:fixed;top:18px;right:18px;z-index:500">🌙</button>
+
+<div class="auth-grid page">
+
+  <!-- ══ Left Hero ══ -->
+  <div class="auth-hero">
+    <div class="hero-blob blob-1"></div>
+    <div class="hero-blob blob-2"></div>
+    <div class="hero-inner">
+
+      <div class="hero-logo anim-right d1">
+        <div class="hero-logo-icon">💬</div>
+        <span class="hero-logo-text">Nexus Chat</span>
+      </div>
+
+      <h1 class="hero-h1 anim-right d2">
+        Real-time groups.<br>
+        Real database<br>
+        <em>constraints.</em>
+      </h1>
+      <p class="hero-p anim-right d3">
+        A full-stack chat app built to demonstrate DBMS concepts —
+        transactions, foreign keys, indexing, normalization, and more.
+      </p>
+
+      <div class="feat-list">
+        <div class="feat-item anim-right d3">
+          <div class="feat-icon">🔐</div>
+          JWT auth with bcrypt password hashing
+        </div>
+        <div class="feat-item anim-right d4">
+          <div class="feat-icon">👥</div>
+          Group member limits enforced via DB transactions + row locking
+        </div>
+        <div class="feat-item anim-right d5">
+          <div class="feat-icon">⚡</div>
+          Message history via INNER JOIN with composite index
+        </div>
+        <div class="feat-item anim-right d6">
+          <div class="feat-icon">🗃️</div>
+          3NF MySQL schema with FK cascades & stored procedure
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ Right Form ══ -->
+  <div class="auth-form-panel">
+    <div class="auth-box anim-up">
+
+      <div class="auth-head">
+        <h1>Welcome back</h1>
+        <p>Sign in to your Nexus Chat account</p>
+      </div>
+
+      <form id="login-form" autocomplete="off">
+
+        <div class="field">
+          <label class="label" for="username">Username</label>
+          <div class="input-icon-wrap">
+            <input class="input" type="text" id="username"
+              placeholder="your_username" autocomplete="username" required />
+            <span class="input-icon">👤</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="password">Password</label>
+          <div class="input-icon-wrap pw-wrap" style="position:relative">
+            <input class="input" type="password" id="password"
+              placeholder="••••••••" autocomplete="current-password" required />
+            <button type="button" class="pw-toggle-btn" onclick="togglePw('password','pw-eye')">
+              <span id="pw-eye">👁</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full btn-lg" id="login-btn" style="margin-top:6px">
+          <svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+          </svg>
+          <span class="lbl">Sign In →</span>
+        </button>
+
+      </form>
+
+      <div class="divider-or">or</div>
+
+      <div class="auth-foot">
+        Don't have an account? <a href="register.html">Create one →</a>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="js/auth.js"></script>
+<script>
+  'use strict';
+  redirectIfAuth();
+
+  document.getElementById('login-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = document.getElementById('login-btn');
+    setBtnLoading(btn, true);
+
+    try {
+      const data = await api('/auth/login', {
+        method: 'POST',
+        body: {
+          username: document.getElementById('username').value.trim(),
+          password: document.getElementById('password').value,
+        },
+      });
+      setAuth(data.token, data.user);
+      toast(`Welcome back, ${data.user.username}! 👋`, 'success');
+      setTimeout(() => { window.location.href = 'dashboard.html'; }, 550);
+    } catch (err) {
+      toast(err.message, 'error');
+      setBtnLoading(btn, false);
+    }
+  });
+
+  function togglePw(inputId, eyeId) {
+    const inp = document.getElementById(inputId);
+    const eye = document.getElementById(eyeId);
+    if (inp.type === 'password') { inp.type = 'text';     eye.textContent = '🙈'; }
+    else                         { inp.type = 'password'; eye.textContent = '👁'; }
+  }
+</script>
+</body>
+</html>
