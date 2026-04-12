@@ -6,13 +6,6 @@
   <title>Nexus Chat — Register</title>
   <link rel="stylesheet" href="css/style.css" />
   <style>
-    .dbms-tags { display: flex; flex-wrap: wrap; gap: 7px; }
-    .dbms-tag  {
-      padding: 5px 12px; border-radius: var(--r-full);
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      font-size: .75rem; color: #a8a3e0; font-weight: 500;
-    }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .input-rel { position: relative; }
     .input-rel .pw-toggle-btn { pointer-events: all; }
@@ -21,8 +14,8 @@
 <body>
 
 <div class="mesh-bg">
-  <div class="mesh-orb orb-a" style="background:radial-gradient(circle at 40% 40%,#ec4899 0%,#f59e0b 60%,transparent 80%)"></div>
-  <div class="mesh-orb orb-b" style="background:radial-gradient(circle at 60% 60%,#5b4ff8 0%,#14b8a6 60%,transparent 80%)"></div>
+  <div class="mesh-orb orb-a"></div>
+  <div class="mesh-orb orb-b"></div>
   <div class="mesh-orb orb-c"></div>
 </div>
 
@@ -31,46 +24,50 @@
 
 <div class="auth-grid page">
 
-  <!-- ══ Left Hero ══ -->
-  <div class="auth-hero" style="background:linear-gradient(150deg,#0a0814 0%,#1a1040 50%,#0a0814 100%)">
-    <div class="hero-blob blob-1" style="background:radial-gradient(circle,#ec4899,#f59e0b);bottom:-100px;left:-60px;top:auto"></div>
-    <div class="hero-blob blob-2" style="background:radial-gradient(circle,#5b4ff8,#14b8a6);top:-80px;right:-60px"></div>
-
+  <!-- Left Hero -->
+  <div class="auth-hero">
+    <div class="hero-blob blob-1"></div>
+    <div class="hero-blob blob-2"></div>
     <div class="hero-inner">
+
       <div class="hero-logo anim-right d1">
-        <div class="hero-logo-icon" style="background:linear-gradient(135deg,#ec4899,#f59e0b)">💬</div>
+        <div class="hero-logo-icon">💬</div>
         <span class="hero-logo-text">Nexus Chat</span>
       </div>
 
       <h1 class="hero-h1 anim-right d2">
-        Your DBMS<br>
-        mini project<br>
-        <em style="color:#f472b6">done right.</em>
+        Start chatting<br>
+        in seconds.<br>
+        <em>It's free.</em>
       </h1>
       <p class="hero-p anim-right d3">
-        Every concept you need — implemented in a real, working app.
-        Not just theory. Actual SQL queries, actual constraints, actual transactions.
+        Join communities, connect with people, and message in real time.
+        No setup required — just create an account and go.
       </p>
 
-      <div class="dbms-tags anim-up d4">
-        <span class="dbms-tag">Primary Keys</span>
-        <span class="dbms-tag">Foreign Keys</span>
-        <span class="dbms-tag">UNIQUE Constraints</span>
-        <span class="dbms-tag">NOT NULL</span>
-        <span class="dbms-tag">Transactions</span>
-        <span class="dbms-tag">3NF Normalization</span>
-        <span class="dbms-tag">Indexing</span>
-        <span class="dbms-tag">JOIN Queries</span>
-        <span class="dbms-tag">Row-Level Locking</span>
-        <span class="dbms-tag">Stored Procedures</span>
-        <span class="dbms-tag">Views</span>
-        <span class="dbms-tag">Aggregation</span>
-        <span class="dbms-tag">Connection Pooling</span>
+      <div class="feat-list">
+        <div class="feat-item anim-right d3">
+          <div class="feat-icon">✨</div>
+          Beautiful, modern interface
+        </div>
+        <div class="feat-item anim-right d4">
+          <div class="feat-icon">🔔</div>
+          Real-time notifications
+        </div>
+        <div class="feat-item anim-right d5">
+          <div class="feat-icon">🛡️</div>
+          Your data stays private and secure
+        </div>
+        <div class="feat-item anim-right d6">
+          <div class="feat-icon">🚀</div>
+          Lightweight and blazing fast
+        </div>
       </div>
+
     </div>
   </div>
 
-  <!-- ══ Right Form ══ -->
+  <!-- Right Form -->
   <div class="auth-form-panel">
     <div class="auth-box anim-up">
 
@@ -84,7 +81,7 @@
         <div class="field">
           <label class="label" for="username">Username</label>
           <input class="input" type="text" id="username"
-            placeholder="choose_a_username" minlength="3" maxlength="50" required />
+            placeholder="Choose a username" minlength="3" maxlength="50" required />
         </div>
 
         <div class="field">
@@ -98,7 +95,7 @@
             <label class="label" for="password">Password</label>
             <div class="input-rel">
               <input class="input" type="password" id="password"
-                placeholder="min. 6 chars" minlength="6" required
+                placeholder="Min. 6 chars" minlength="6" required
                 oninput="checkStrength(this.value)" />
               <button type="button" class="pw-toggle-btn" onclick="togglePw('password','e1')">
                 <span id="e1">👁</span>
@@ -109,7 +106,7 @@
             <label class="label" for="confirm">Confirm</label>
             <div class="input-rel">
               <input class="input" type="password" id="confirm"
-                placeholder="repeat" required />
+                placeholder="Repeat" required />
               <button type="button" class="pw-toggle-btn" onclick="togglePw('confirm','e2')">
                 <span id="e2">👁</span>
               </button>
@@ -129,7 +126,7 @@
           <svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
           </svg>
-          <span class="lbl">Create Account →</span>
+          <span class="lbl">Create Account</span>
         </button>
 
       </form>
@@ -160,10 +157,10 @@
     const lbl = document.getElementById('str-label');
     const levels = [
       { w:'0%',   c:'transparent',   t:'' },
-      { w:'25%',  c:'#f43f5e',       t:'Weak' },
+      { w:'25%',  c:'#ef4444',       t:'Weak' },
       { w:'50%',  c:'#f59e0b',       t:'Fair' },
-      { w:'75%',  c:'#10b981',       t:'Good' },
-      { w:'100%', c:'var(--accent)', t:'Strong 💪' },
+      { w:'75%',  c:'#25D366',       t:'Good' },
+      { w:'100%', c:'var(--blue-action)', t:'Strong' },
     ];
     const lvl = levels[Math.min(s, 4)];
     bar.style.width      = lvl.w;
@@ -196,7 +193,7 @@
         body: { username, email, password },
       });
       setAuth(data.token, data.user);
-      toast(`Welcome, ${data.user.username}! 🎉`, 'success');
+      toast(`Welcome, ${data.user.username}!`, 'success');
       setTimeout(() => { window.location.href = 'dashboard.html'; }, 600);
     } catch (err) {
       toast(err.message, 'error');

@@ -7,6 +7,7 @@
 
 require('dotenv').config();
 
+const path         = require('path');
 const express      = require('express');
 const cors         = require('cors');
 const authRoutes   = require('./routes/authRoutes');
@@ -48,8 +49,13 @@ app.get('/api/health', (_req, res) =>
   res.json({ status: 'ok', time: new Date().toISOString() })
 );
 
-// ── 404 ───────────────────────────────────────────────────────
-app.use((_req, res) => res.status(404).json({ error: 'Route not found.' }));
+// ── Serve frontend (client/) ──────────────────────────────────
+app.use(express.static(path.join(__dirname, '..', 'client')));
+
+// For any non-API route, serve index.html (SPA fallback)
+app.get('*', (_req, res) => {
+  res.sendFile(path.join(__dirname, '..', 'client', 'index.html'));
+});
 
 // ── Global error handler ──────────────────────────────────────
 app.use((err, _req, res, _next) => {

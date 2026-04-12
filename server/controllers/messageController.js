@@ -32,8 +32,8 @@ exports.getMessages = async (req, res) => {
     if (!(await isMember(req.user.id, groupId)))
       return res.status(403).json({ error: 'Join the group to view messages.' });
 
-    const limit  = Math.min(parseInt(req.query.limit)  || 60, 100);
-    const offset = Math.max(parseInt(req.query.offset) || 0,  0);
+    const limit  = Math.min(parseInt(req.query.limit, 10)  || 60, 100);
+    const offset = Math.max(parseInt(req.query.offset, 10) || 0,  0);
 
     // ── INNER JOIN — messages with sender info
     //    Uses composite index idx_msg_group_time for ORDER BY
@@ -49,8 +49,8 @@ exports.getMessages = async (req, res) => {
       INNER JOIN users u ON msg.user_id = u.id
       WHERE msg.group_id = ?
       ORDER BY msg.created_at ASC
-      LIMIT ? OFFSET ?
-    `, [groupId, limit, offset]);
+      LIMIT ${limit} OFFSET ${offset}
+    `, [groupId]);
 
     // Total count for pagination metadata
     const [{ total }] = await query(

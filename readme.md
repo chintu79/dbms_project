@@ -32,4 +32,12 @@ The schema is normalized to the **3rd Normal Form** to eliminate data redundancy
 ### 2. ACID Transactions & Concurrency
 To prevent "Race Conditions" where two users join a group with only one spot left, we implement a **Database Transaction** with a **Row-Level Lock**:
 ```sql
-SELECT max_members FROM chat_groups WHERE id = ? FOR UPDATE;
+SELECT max_members FROM `groups` WHERE id = ? FOR UPDATE;
+```
+
+## 🛠️ Database setup
+1. Create a `.env` file in `server/` with your MySQL credentials.
+2. Run from the project root:
+   ```bash
+   npm run init-db
+   ```

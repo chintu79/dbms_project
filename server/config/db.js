@@ -18,10 +18,12 @@ const pool = mysql.createPool({
   password         : process.env.DB_PASSWORD || '0424',
   database         : process.env.DB_NAME     || 'nexus_chat',
   waitForConnections: true,
-  connectionLimit  : 10,   // max simultaneous DB connections
-  queueLimit       : 0,    // unlimited request queue
+  connectionLimit  : 10,
+  queueLimit       : 0,
   charset          : 'utf8mb4',
-  timezone         : 'Z',  // store/read timestamps in UTC
+  timezone         : 'Z',
+  // Enable SSL for cloud databases (Aiven, PlanetScale, etc.)
+  ...(process.env.DB_SSL === 'true' && { ssl: { rejectUnauthorized: false } }),
 });
 
 /**

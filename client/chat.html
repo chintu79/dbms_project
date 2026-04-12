@@ -10,81 +10,91 @@
 <div id="toasts"></div>
 
 <div class="chat-layout page">
-  <!-- Top Navbar -->
-  <nav class="navbar" style="z-index:300">
-    <a class="nav-brand" href="dashboard.html">
-      <div class="nav-logo">💬</div>
-      <span class="nav-title">Nexus Chat</span>
-    </a>
-    <div class="nav-right">
-      <div id="nav-user" class="flex gap-3" style="align-items:center"></div>
-      <button id="theme-btn" class="theme-btn">🌙</button>
+  <!-- Left sidebar -->
+  <aside class="chat-sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-header-title">Chats</div>
+      <div class="sidebar-header-actions">
+        <a href="dashboard.html" class="sidebar-icon-btn" title="Explore Groups">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
+        </a>
+        <button id="theme-btn" class="sidebar-icon-btn" title="Toggle Theme">🌙</button>
+      </div>
     </div>
-  </nav>
 
-  <!-- Body: sidebar + chat + members -->
-  <div class="chat-body">
-
-    <!-- Left sidebar: group list -->
-    <aside class="chat-sidebar">
-      <div class="sidebar-head">
-        <div class="sidebar-title">My Groups</div>
-        <a href="dashboard.html" class="btn btn-ghost btn-sm" style="width:100%;justify-content:center">＋ Browse All</a>
+    <div class="sidebar-search">
+      <div class="sidebar-search-wrap">
+        <svg class="sidebar-search-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input type="search" class="sidebar-search-input" placeholder="Search or start new chat" />
       </div>
-      <div class="sidebar-list" id="sidebar-list">
-        <div class="skel" style="height:46px;margin:6px 8px;border-radius:10px"></div>
-        <div class="skel" style="height:46px;margin:6px 8px;border-radius:10px"></div>
-        <div class="skel" style="height:46px;margin:6px 8px;border-radius:10px"></div>
-      </div>
-    </aside>
+    </div>
 
-    <!-- Main chat area -->
-    <main class="chat-main">
-      <!-- Chat topbar -->
-      <div class="chat-topbar">
-        <div>
-          <div class="chat-group-name" id="chat-group-name">Loading…</div>
-          <div class="chat-group-meta" id="chat-group-meta"></div>
-        </div>
-        <div class="flex gap-2">
-          <button class="btn btn-ghost btn-sm" id="members-toggle">
-            👥 <span id="members-count">Members</span>
-          </button>
-          <a href="dashboard.html" class="btn btn-ghost btn-sm">← Back</a>
+    <div class="sidebar-list" id="sidebar-list">
+      <div class="skel" style="height:60px;margin:8px;border-radius:12px"></div>
+      <div class="skel" style="height:60px;margin:8px;border-radius:12px"></div>
+      <div class="skel" style="height:60px;margin:8px;border-radius:12px"></div>
+    </div>
+  </aside>
+
+  <!-- Main chat area -->
+  <main class="chat-main">
+    <div class="chat-topbar">
+      <div class="topbar-left">
+        <div class="topbar-avatar" id="chat-group-avatar"></div>
+        <div class="topbar-info">
+          <div class="topbar-name" id="chat-group-name">Loading…</div>
+          <div class="topbar-meta" id="chat-group-meta"></div>
         </div>
       </div>
-
-      <!-- Messages -->
-      <div class="messages-area" id="messages-area">
-        <!-- Skeletons while loading -->
-        <div style="padding:20px;display:flex;flex-direction:column;gap:16px">
-          <div class="flex gap-2"><div class="skel av-xs" style="border-radius:50%;flex-shrink:0"></div><div class="skel" style="height:48px;width:220px;border-radius:12px"></div></div>
-          <div class="flex gap-2" style="flex-direction:row-reverse"><div class="skel" style="height:36px;width:160px;border-radius:12px"></div></div>
-          <div class="flex gap-2"><div class="skel av-xs" style="border-radius:50%;flex-shrink:0"></div><div class="skel" style="height:60px;width:260px;border-radius:12px"></div></div>
-        </div>
+      <div class="topbar-actions">
+        <button class="topbar-action-btn" title="Video Call">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+        </button>
+        <button class="topbar-action-btn" title="Call">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        </button>
+        <div class="topbar-divider"></div>
+        <button class="topbar-action-btn" id="members-toggle" title="Group Info">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </button>
       </div>
+    </div>
 
-      <!-- Input bar -->
-      <div class="chat-input-bar">
-        <textarea
-          class="chat-input"
-          id="msg-input"
-          placeholder="Type a message… (Enter to send, Shift+Enter for newline)"
-          rows="1"
-        ></textarea>
-        <button class="send-btn" id="send-btn" title="Send message">➤</button>
+    <div class="messages-area" id="messages-area">
+      <div style="padding:20px;display:flex;flex-direction:column;gap:16px">
+        <div class="flex gap-2"><div class="skel" style="width:26px;height:26px;border-radius:50%;flex-shrink:0"></div><div class="skel" style="height:48px;width:220px;border-radius:12px"></div></div>
+        <div class="flex gap-2" style="flex-direction:row-reverse"><div class="skel" style="height:36px;width:160px;border-radius:12px"></div></div>
       </div>
-    </main>
+    </div>
 
-    <!-- Right members panel -->
-    <aside class="members-panel" id="members-panel">
-      <div class="members-head">
-        <div class="members-title">Members</div>
-      </div>
-      <div class="members-list" id="members-list"></div>
-    </aside>
+    <div class="chat-input-bar">
+      <button class="input-action-btn" title="Attach">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
+      </button>
+      <button class="input-action-btn" title="Emoji">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </button>
+      <textarea class="msg-textarea" id="msg-input" placeholder="Type a message" rows="1"></textarea>
+      <button class="send-btn" id="send-btn" title="Send message">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </main>
 
-  </div>
+  <!-- Right members panel -->
+  <aside class="members-panel panel-hidden" id="members-panel">
+    <div class="panel-header">
+      <div class="panel-header-title">Group Info</div>
+      <button class="panel-close-btn" onclick="document.getElementById('members-panel').classList.add('panel-hidden')">✕</button>
+    </div>
+    <div class="panel-group-info">
+      <div class="panel-group-avatar" id="panel-avatar">G</div>
+      <div class="panel-group-name" id="info-group-name">Group Name</div>
+      <div class="panel-group-meta" id="info-group-meta">Members</div>
+    </div>
+    <div class="panel-section-label">Members</div>
+    <div class="members-list" id="members-list"></div>
+  </aside>
 </div>
 
 <script src="js/auth.js"></script>

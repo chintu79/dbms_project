@@ -53,7 +53,7 @@ exports.register = async (req, res) => {
             [username, email, hashedPassword, avatarColor]
         );
 
-        const token = jwt.sign({ id: result.insertId, username }, process.env.JWT_SECRET);
+        const token = signToken({ id: result.insertId, username, email });
 
         res.status(201).json({
             token,

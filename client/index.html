@@ -19,7 +19,6 @@
 </head>
 <body>
 
-<!-- Animated mesh bg -->
 <div class="mesh-bg">
   <div class="mesh-orb orb-a"></div>
   <div class="mesh-orb orb-b"></div>
@@ -28,12 +27,11 @@
 
 <div id="toasts"></div>
 
-<!-- Fixed theme toggle -->
 <button id="theme-btn" class="theme-btn" style="position:fixed;top:18px;right:18px;z-index:500">🌙</button>
 
 <div class="auth-grid page">
 
-  <!-- ══ Left Hero ══ -->
+  <!-- Left Hero -->
   <div class="auth-hero">
     <div class="hero-blob blob-1"></div>
     <div class="hero-blob blob-2"></div>
@@ -45,38 +43,38 @@
       </div>
 
       <h1 class="hero-h1 anim-right d2">
-        Real-time groups.<br>
-        Real database<br>
-        <em>constraints.</em>
+        Connect with<br>
+        your community,<br>
+        <em>instantly.</em>
       </h1>
       <p class="hero-p anim-right d3">
-        A full-stack chat app built to demonstrate DBMS concepts —
-        transactions, foreign keys, indexing, normalization, and more.
+        Real-time group messaging built for teams, friends, and communities.
+        Simple, fast, and always free.
       </p>
 
       <div class="feat-list">
         <div class="feat-item anim-right d3">
-          <div class="feat-icon">🔐</div>
-          JWT auth with bcrypt password hashing
+          <div class="feat-icon">🔒</div>
+          Secure authentication & encryption
         </div>
         <div class="feat-item anim-right d4">
           <div class="feat-icon">👥</div>
-          Group member limits enforced via DB transactions + row locking
+          Create and join unlimited groups
         </div>
         <div class="feat-item anim-right d5">
           <div class="feat-icon">⚡</div>
-          Message history via INNER JOIN with composite index
+          Instant message delivery
         </div>
         <div class="feat-item anim-right d6">
-          <div class="feat-icon">🗃️</div>
-          3NF MySQL schema with FK cascades & stored procedure
+          <div class="feat-icon">🌐</div>
+          Access from any device, anywhere
         </div>
       </div>
 
     </div>
   </div>
 
-  <!-- ══ Right Form ══ -->
+  <!-- Right Form -->
   <div class="auth-form-panel">
     <div class="auth-box anim-up">
 
@@ -91,7 +89,7 @@
           <label class="label" for="username">Username</label>
           <div class="input-icon-wrap">
             <input class="input" type="text" id="username"
-              placeholder="your_username" autocomplete="username" required />
+              placeholder="Enter your username" autocomplete="username" required />
             <span class="input-icon">👤</span>
           </div>
         </div>
@@ -111,7 +109,7 @@
           <svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
           </svg>
-          <span class="lbl">Sign In →</span>
+          <span class="lbl">Sign In</span>
         </button>
 
       </form>
@@ -146,7 +144,7 @@
         },
       });
       setAuth(data.token, data.user);
-      toast(`Welcome back, ${data.user.username}! 👋`, 'success');
+      toast(`Welcome back, ${data.user.username}!`, 'success');
       setTimeout(() => { window.location.href = 'dashboard.html'; }, 550);
     } catch (err) {
       toast(err.message, 'error');
@@ -160,6 +158,7 @@
     if (inp.type === 'password') { inp.type = 'text';     eye.textContent = '🙈'; }
     else                         { inp.type = 'password'; eye.textContent = '👁'; }
   }
+
 </script>
 </body>
 </html>

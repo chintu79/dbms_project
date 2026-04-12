@@ -31,9 +31,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   currentGroupId = params.get('gid');
   if (!currentGroupId) { window.location.href = 'dashboard.html'; return; }
 
-  // Render nav user info
-  renderNavUser('nav-user');
-
   // Load sidebar (my groups)
   loadSidebar();
 
@@ -78,6 +75,10 @@ async function loadGroup(gid) {
     $('chat-group-name').textContent = group.name;
     $('chat-group-meta').textContent =
       `${group.member_count} / ${group.max_members} members · ${group.description || ''}`;
+
+    // Update avatar initial
+    const avatarEl = $('chat-group-avatar');
+    if (avatarEl) avatarEl.textContent = group.name.charAt(0).toUpperCase();
 
     // Render members panel
     renderMembers();
@@ -164,19 +165,17 @@ function appendMessages(newMsgs) {
 
 /* ── Message bubble HTML ─────────────────────────────────────── */
 function msgBubbleHtml(msg, isOwn) {
-  const cls = isOwn ? 'own' : '';
+  const checkIcon = `<svg class="msg-check" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+
   return `
-  <div class="msg-row ${cls}">
-    ${!isOwn ? avatarHtml(msg.username, msg.avatar_color, 'xs') : ''}
-    <div>
-      ${!isOwn ? `<div class="msg-meta">
-        <span class="msg-name">${escHtml(msg.username)}</span>
-        <span class="msg-time">${clockTime(msg.created_at)}</span>
-      </div>` : ''}
-      <div class="msg-bubble">${escHtml(msg.content)}</div>
-      ${isOwn ? `<div class="msg-meta" style="justify-content:flex-end;margin-top:4px">
-        <span class="msg-time">${clockTime(msg.created_at)}</span>
-      </div>` : ''}
+  <div class="msg-wrapper ${isOwn ? 'own' : 'recv'}">
+    ${!isOwn ? `<div class="msg-sender">${escHtml(msg.username)}</div>` : ''}
+    <div class="msg-bubble">
+      <span class="msg-text">${escHtml(msg.content)}</span>
+      <span class="msg-inline-meta">
+        ${clockTime(msg.created_at)}
+        ${isOwn ? checkIcon : ''}
+      </span>
     </div>
   </div>`;
 }
@@ -219,17 +218,23 @@ async function loadSidebar() {
     const { groups } = await api('/groups/mine');
     const list = $('sidebar-list');
     if (!groups.length) {
-      list.innerHTML = `<p class="txt-xs txt-muted" style="padding:12px 11px">No groups yet.</p>`;
+      list.innerHTML = `<p class="txt-xs txt-muted" style="padding:12px 16px">No groups yet.</p>`;
       return;
     }
     const emojis = ['💬','🎯','🚀','⚡','🌊','🔥','💡','🎮','📚','🎵'];
     list.innerHTML = groups.map(g => `
-      <div class="sidebar-item ${g.id == currentGroupId ? 'active' : ''}"
+      <div class="chat-list-item ${g.id == currentGroupId ? 'active' : ''}"
            onclick="switchGroup(${g.id}, '${escHtml(g.name).replace(/'/g,"\\'")}')">
-        <div class="si-icon">${emojis[g.id % emojis.length]}</div>
-        <div style="min-width:0">
-          <div class="si-name truncate">${escHtml(g.name)}</div>
-          <div class="si-count">${g.member_count} members</div>
+        <div class="chat-list-avatar">${emojis[g.id % emojis.length]}</div>
+        <div class="chat-list-info">
+          <div class="chat-list-top">
+            <div class="chat-list-name">${escHtml(g.name)}</div>
+            <div class="chat-list-time">Now</div>
+          </div>
+          <div class="chat-list-bottom">
+            <div class="chat-list-preview">${g.member_count} members</div>
+            ${g.id == currentGroupId ? '<div class="chat-list-badge"></div>' : ''}
+          </div>
         </div>
       </div>
     `).join('');
@@ -245,22 +250,32 @@ function switchGroup(gid, name) {
 /* ── Members panel ───────────────────────────────────────────── */
 function renderMembers() {
   const list = $('members-list');
-  $('members-count').textContent = `${membersList.length} members`;
 
   list.innerHTML = membersList.map(m => `
-    <div class="member-item">
-      ${avatarHtml(m.username, m.avatar_color, 'xs')}
-      <div style="min-width:0">
-        <div class="member-name truncate">${escHtml(m.username)}</div>
+    <div class="member-row">
+      <div class="member-avatar" style="background:${m.avatar_color || 'var(--accent)'}">
+        ${m.username.charAt(0).toUpperCase()}
+      </div>
+      <div class="member-info">
+        <div class="member-name">${escHtml(m.username)}</div>
         <div class="member-role">${m.role}</div>
       </div>
-      <div class="online-dot" style="margin-left:auto"></div>
+      <div class="member-status-dot"></div>
     </div>
   `).join('');
 }
 
 function toggleMembersPanel() {
-  $('members-panel').classList.toggle('hidden');
+  const panel = $('members-panel');
+  if (panel.classList.contains('panel-hidden')) {
+    panel.classList.remove('panel-hidden');
+    $('info-group-name').textContent = currentGroupName;
+    $('info-group-meta').textContent = `${membersList.length} members`;
+    const avatarEl = $('panel-avatar');
+    if (avatarEl) avatarEl.textContent = currentGroupName.charAt(0).toUpperCase();
+  } else {
+    panel.classList.add('panel-hidden');
+  }
 }
 
 /* ── Scroll helpers ──────────────────────────────────────────── */

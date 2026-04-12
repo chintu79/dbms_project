@@ -232,3 +232,18 @@ exports.leave = async (req, res) => {
     return res.status(500).json({ error: 'Failed to leave group.' });
   }
 };
+
+exports.createGroup = async (req, res) => {
+  try {
+    console.log('[createGroup] Request body:', req.body); // Log input
+    console.log('[createGroup] User ID:', req.user?.id); // Log auth
+    
+    // ... your group creation code ...
+
+  } catch (err) {
+    console.error('[createGroup] Full error:', err);
+    console.error('[createGroup] Message:', err.message);
+    console.error('[createGroup] Stack:', err.stack);
+    return res.status(500).json({ error: 'Server error.' });
+  }
+};

@@ -41,7 +41,37 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Create form submit
   document.getElementById('create-form').addEventListener('submit', handleCreate);
+
+  // Load sidebar
+  await loadSidebar();
 });
+
+/* ── Load sidebar ────────────────────────────────────────────── */
+async function loadSidebar() {
+  try {
+    const { groups } = await api('/groups/mine');
+    const list = document.getElementById('sidebar-list');
+    if (!groups.length) {
+      list.innerHTML = `<p class="txt-xs txt-muted" style="padding:12px 16px">No groups yet.</p>`;
+      return;
+    }
+    const emojis = ['💬','🎯','🚀','⚡','🌊','🔥','💡','🎮','📚','🎵'];
+    list.innerHTML = groups.map(g => `
+      <div class="chat-list-item"
+           onclick="goToChat(${g.id}, '${escHtml(g.name).replace(/'/g,"\\'")}')">
+        <div class="chat-list-avatar">${emojis[g.id % emojis.length]}</div>
+        <div class="chat-list-info">
+          <div class="chat-list-top">
+            <div class="chat-list-name">${escHtml(g.name)}</div>
+          </div>
+          <div class="chat-list-bottom">
+            <div class="chat-list-preview">${g.member_count} members</div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  } catch (_) {}
+}
 
 /* ── Load data ───────────────────────────────────────────────── */
 async function loadGroups() {
@@ -116,49 +146,47 @@ function renderGrid() {
 /* ── Card HTML ───────────────────────────────────────────────── */
 function groupCardHtml(g, i) {
   const pct   = Math.round((g.member_count / g.max_members) * 100);
-  const capClass = pct >= 90 ? 'high' : pct >= 60 ? 'mid' : 'low';
   const emoji = GROUP_EMOJIS[g.id % GROUP_EMOJIS.length];
   const delay = `d${Math.min(i+1,6)}`;
   const isMember = g.is_member || (activeTab === 'mine');
 
+  const coverGradients = ['cover-grad-1','cover-grad-2','cover-grad-3','cover-grad-4'];
+  const coverClass = coverGradients[g.id % coverGradients.length];
+
   return `
-  <div class="card group-card anim-up ${delay}" id="card-${g.id}" style="cursor:${isMember?'pointer':'default'}">
-    <div class="group-card-header">
-      <div class="flex gap-3" style="align-items:center">
-        <div class="group-icon">${emoji}</div>
-        <div>
-          <div class="group-name">${escHtml(g.name)}</div>
-          <div class="txt-xs txt-muted">by ${escHtml(g.creator_name || 'unknown')}</div>
+  <div class="community-card anim-up ${delay}" id="card-${g.id}">
+    <div class="card-cover ${coverClass}">
+      <div class="card-cover-avatar">
+        <div class="card-cover-avatar-inner">${emoji}</div>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <div class="card-title">${escHtml(g.name)}</div>
+      <div class="card-meta">${g.member_count} members · Created by ${escHtml(g.creator_name || 'unknown')}</div>
+
+      <div class="card-desc">${escHtml(g.description || 'No description provided.')}</div>
+
+      <div class="card-progress">
+        <div class="card-progress-labels">
+          <span>Capacity</span>
+          <span>${g.message_count || 0} msgs</span>
+        </div>
+        <div class="card-progress-track">
+          <div class="card-progress-fill" style="width:${pct}%"></div>
         </div>
       </div>
-      ${isMember ? `<span class="badge badge-accent">Joined</span>` : ''}
-    </div>
 
-    <p class="group-desc">${escHtml(g.description || 'No description provided.')}</p>
-
-    <!-- Capacity bar -->
-    <div style="margin-bottom:14px">
-      <div class="flex between txt-xs txt-muted" style="margin-bottom:5px">
-        <span>👥 ${g.member_count} / ${g.max_members} members</span>
-        <span>${g.message_count || 0} msgs</span>
+      <div class="card-footer">
+        ${isMember
+          ? `<button class="card-action-btn card-view-btn" id="open-${g.id}">View Community</button>`
+          : pct >= 100
+            ? `<button class="card-action-btn card-full-btn" disabled>Full 🔒</button>`
+            : `<button class="card-action-btn card-join-btn" id="join-${g.id}">
+                 <span class="lbl">Join Community</span>
+               </button>`
+        }
       </div>
-      <div class="cap-bar">
-        <div class="cap-fill ${capClass}" style="width:${pct}%"></div>
-      </div>
-    </div>
-
-    <!-- Actions -->
-    <div class="flex gap-2">
-      ${isMember
-        ? `<button class="btn btn-primary btn-sm" id="open-${g.id}">Open Chat →</button>
-           <button class="btn btn-ghost btn-sm btn-danger" id="leave-${g.id}">Leave</button>`
-        : pct >= 100
-          ? `<button class="btn btn-sm" disabled style="background:var(--bg-input);color:var(--txt-muted);cursor:not-allowed">Full 🔒</button>`
-          : `<button class="btn btn-outline btn-sm" id="join-${g.id}">
-               <div class="spin" style="width:13px;height:13px;border:2px solid var(--accent);border-top-color:transparent;border-radius:50%"></div>
-               <span class="lbl">Join Group</span>
-             </button>`
-      }
     </div>
   </div>`;
 }
