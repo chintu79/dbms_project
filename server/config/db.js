@@ -11,12 +11,7 @@
 require('dotenv').config();
 const mysql = require('mysql2/promise');
 
-const pool = mysql.createPool({
-  host             : process.env.DB_HOST     || process.env.MYSQLHOST     || 'localhost',
-  port             : process.env.DB_PORT     || process.env.MYSQLPORT     || 3306,
-  user             : process.env.DB_USER     || process.env.MYSQLUSER     || 'root',
-  password         : process.env.DB_PASSWORD || process.env.MYSQLPASSWORD || '0424',
-  database         : process.env.DB_NAME     || process.env.MYSQLDATABASE || 'nexus_chat',
+let dbConfig = {
   waitForConnections: true,
   connectionLimit  : 10,
   queueLimit       : 0,
@@ -24,7 +19,22 @@ const pool = mysql.createPool({
   timezone         : 'Z',
   // Enable SSL for cloud databases (Aiven, PlanetScale, etc.)
   ...(process.env.DB_SSL === 'true' && { ssl: { rejectUnauthorized: false } }),
-});
+};
+
+// Railway native MySQL URL injection or standard variables
+const connectionString = process.env.MYSQL_URL || process.env.DATABASE_URL;
+
+if (connectionString) {
+  dbConfig.uri = connectionString;
+} else {
+  dbConfig.host     = process.env.DB_HOST     || process.env.MYSQLHOST     || 'localhost';
+  dbConfig.port     = process.env.DB_PORT     || process.env.MYSQLPORT     || 3306;
+  dbConfig.user     = process.env.DB_USER     || process.env.MYSQLUSER     || 'root';
+  dbConfig.password = process.env.DB_PASSWORD || process.env.MYSQLPASSWORD || '0424';
+  dbConfig.database = process.env.DB_NAME     || process.env.MYSQLDATABASE || 'nexus_chat';
+}
+
+const pool = mysql.createPool(dbConfig);
 
 /**
  * Execute a prepared statement using a pool connection.
