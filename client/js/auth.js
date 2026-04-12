@@ -7,7 +7,7 @@
 'use strict';
 
 /* ── Config ──────────────────────────────────────────────────── */
-const API = window.__API_BASE__ || 'http://dbmsproject-production-23d9.up.railway.app/api';
+const API = window.__API_BASE__ || 'https://dbmsproject-production-23d9.up.railway.app/api';
 
 /* ── Token / User storage ────────────────────────────────────── */
 const getToken = ()  => localStorage.getItem('nx_token');
