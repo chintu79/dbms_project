@@ -20,7 +20,8 @@ const PORT = process.env.PORT || 5000;
 // ── CORS ──────────────────────────────────────────────────────
 const allowedOrigins = [
   process.env.FRONTEND_URL || 'http://localhost:5500',
-  'http://127.0.0.1:5500', 'https://dbmsproject-production-23d9.up.railway.app',
+  'http://127.0.0.1:5500', 
+  'https://dbms-project-six-mauve.vercel.app'
 ];
 
 app.use(cors({
